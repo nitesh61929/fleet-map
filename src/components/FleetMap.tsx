@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FALLBACK_STYLE_URL, HARBOR_VIEW, MAP_STYLE_URL } from "../map/config";
 import { Map, NavigationControl } from "react-map-gl/maplibre";
+import "maplibre-gl/dist/maplibre-gl.css";
 
 type MapStatus = "loading" | "ready" | "error";
 
