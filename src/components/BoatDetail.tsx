@@ -44,6 +44,13 @@ export function BoatDetail() {
       </dl>
       <button
         type="button"
+        aria-pressed={state.isFollowing}
+        onClick={() => dispatch({ type: "follow", on: !state.isFollowing })}
+      >
+        {state.isFollowing ? "Following" : "Follow"}
+      </button>{" "}
+      <button
+        type="button"
         onClick={() => dispatch({ type: "select", id: null })}
       >
         Close

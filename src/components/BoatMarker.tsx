@@ -1,5 +1,6 @@
 import { Marker } from "react-map-gl/maplibre";
 import type { Boat } from "../telemetry/types";
+import { STATUS_LABELS } from "../telemetry/status";
 
 interface BoatMarkerProps {
   boat: Boat;
@@ -20,7 +21,7 @@ export function BoatMarker({
         type="button"
         className={`boat-marker ${boat.status}${isSelected ? " selected" : ""}${isHovered ? " hovered" : ""}`}
         title={boat.name}
-        aria-label={`${boat.name}, ${boat.status}`}
+        aria-label={`${boat.name}, ${STATUS_LABELS[boat.status]}`}
         aria-pressed={isSelected}
         onClick={() => onSelect(boat.id)}
       >
