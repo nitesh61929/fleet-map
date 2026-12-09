@@ -1,32 +1,62 @@
-# React + TypeScript + Vite
+# Fleet Map — Live Autonomous Vessel Tracking (Simulated)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A web app that shows 8 simulated autonomous boats moving around the Port of Los Angeles / Long Beach. Built to practice live map visualization.
 
-Currently, two official plugins are available:
+**Live demo:** https://fleet-map-vert.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> All boat data is simulated. The map itself is real (OpenStreetMap).
 
-## React Compiler
+![Screenshot](docs/screenshot.png) <!-- add a screenshot here -->
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the Oxlint configuration
+- Live boat markers, rotated by heading and colored by status
+- Fleet list with search, status filters and battery bars
+- Detail card, fly-to, follow mode (drag cancels it) and reset view
+- Pause / play and 1x / 5x / 20x simulation speed
+- Keyboard-friendly, with status shown as text as well as color
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Tech stack
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+React, TypeScript, Vite, MapLibre GL (`maplibre-gl`, `react-map-gl`), plain CSS. Map tiles: OpenFreeMap. Deployed on Vercel.
+
+## Architecture
+
+```
+TelemetrySource --boats every 1s--> useFleet (state) --> Map + Side panel
+ (simulation today)                  FleetProvider       (reducer: selection, filters)
+ (WebSocket / AIS later)
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The UI depends on the `TelemetrySource` interface (`start` / `stop`), not on the simulation. A WebSocket source can replace it without touching the UI.
+
+## State management
+
+- **Boats:** pushed by the telemetry source into React state
+- **UI state:** `useReducer` with a typed action union (selection, hover, filter, search, follow)
+- **Derived data:** the filtered list and counts are calculated, not stored
+- **Two contexts:** boat data and UI state, so UI state changes don't re-render with every tick
+
+## How the simulation works
+
+Every second, each boat moves by `speed x time` in the direction of its heading. Kilometers become degrees (about 111 km per degree of latitude; longitude is scaled by cos(latitude)). Battery drains while moving. Below 35% a boat heads for the base, and below 20% it is marked low battery. At the base it charges, then goes out again. Boats turn around at the harbor edge.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+## Tradeoffs
+
+- DOM markers: simple and accessible for 8 boats. For 1,000+ I would use a GeoJSON layer.
+- Context + `useReducer` instead of Redux: enough for this size.
+- Harbor bounds are a rectangle, so boats can cross land.
+
+## Next steps
+
+- WebSocket telemetry, and real AIS data from AISStream.io
+- Lost-signal state when updates stop
+- Boat trails, geofence alerts and playback
+- Tests: unit tests for the movement functions, component tests for selection
