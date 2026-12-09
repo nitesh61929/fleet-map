@@ -6,7 +6,7 @@ A web app that shows 8 simulated autonomous boats moving around the Port of Los 
 
 > All boat data is simulated. The map itself is real (OpenStreetMap).
 
-![Screenshot](docs/screenshot.png) <!-- add a screenshot here -->
+![Screenshot](docs/screenshot.png)
 
 ## Features
 
