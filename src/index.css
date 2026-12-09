@@ -2,6 +2,11 @@
   --panel-bg: #ffffff;
   --text: #1a2332;
   --border: #d5dbe3;
+
+  --patrolling: #15803d;
+  --returning: #1d4ed8;
+  --idle: #6b7280;
+  --low-battery: #b91c1c;
 }
 
 * {

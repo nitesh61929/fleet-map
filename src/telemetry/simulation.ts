@@ -123,3 +123,18 @@ export const createSimulatedSource = (): SimulatedSource => {
     },
   };
 };
+
+// for websocket
+// export const createWebSocketSource = (url: string): TelemetrySource => {
+//   let socket: WebSocket | undefined;
+
+//   return {
+//     start(onUpdate) {
+//       socket = new WebSocket(url);
+//       socket.onmessage = (event) => onUpdate(JSON.parse(event.data));
+//     },
+//     stop() {
+//       socket?.close();
+//     },
+//   };
+// };

@@ -1,0 +1,31 @@
+import { Marker } from "react-map-gl/maplibre";
+import type { Boat } from "../telemetry/types";
+
+interface BoatMarkerProps {
+  boat: Boat;
+  isSelected: boolean;
+  onSelect: (id: string) => void;
+}
+
+export function BoatMarker({ boat, isSelected, onSelect }: BoatMarkerProps) {
+  return (
+    <Marker longitude={boat.lng} latitude={boat.lat} anchor="center">
+      <button
+        type="button"
+        className={`boat-marker ${boat.status}${isSelected ? " selected" : ""}`}
+        title={boat.name}
+        aria-label={`${boat.name}, ${boat.status}`}
+        aria-pressed={isSelected}
+        onClick={() => onSelect(boat.id)}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          style={{ transform: `rotate(${boat.headingDeg}deg)` }}
+        >
+          <path d="M12 2 L19 21 L12 17 L5 21 Z" />
+        </svg>
+      </button>
+    </Marker>
+  );
+}

@@ -1,13 +1,15 @@
 import "./App.css";
 import { FleetMap } from "./components/FleetMap";
 import { useFleet } from "./hooks/useFleet";
+import { useState } from "react";
 
 function App() {
   const { boats } = useFleet();
+  const [selectedBoatId, setSelectedBoatId] = useState<string | null>(null);
 
   return (
     <div className="app">
-      <aside className="panel">
+      <aside className="panel" aria-label="Fleet panel">
         <h1>Fleet Map</h1>
         <span className="badge">Simulated data</span>
 
@@ -24,7 +26,11 @@ function App() {
       </aside>
 
       <main>
-        <FleetMap />
+        <FleetMap
+          boats={boats}
+          selectedBoatId={selectedBoatId}
+          onSelectBoat={setSelectedBoatId}
+        />
       </main>
     </div>
   );
