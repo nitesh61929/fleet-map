@@ -4,15 +4,21 @@ import type { Boat } from "../telemetry/types";
 interface BoatMarkerProps {
   boat: Boat;
   isSelected: boolean;
+  isHovered: boolean;
   onSelect: (id: string) => void;
 }
 
-export function BoatMarker({ boat, isSelected, onSelect }: BoatMarkerProps) {
+export function BoatMarker({
+  boat,
+  isSelected,
+  isHovered,
+  onSelect,
+}: BoatMarkerProps) {
   return (
     <Marker longitude={boat.lng} latitude={boat.lat} anchor="center">
       <button
         type="button"
-        className={`boat-marker ${boat.status}${isSelected ? " selected" : ""}`}
+        className={`boat-marker ${boat.status}${isSelected ? " selected" : ""}${isHovered ? " hovered" : ""}`}
         title={boat.name}
         aria-label={`${boat.name}, ${boat.status}`}
         aria-pressed={isSelected}

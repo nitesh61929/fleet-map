@@ -3,22 +3,15 @@ import { FALLBACK_STYLE_URL, HARBOR_VIEW, MAP_STYLE_URL } from "../map/config";
 import { Map, Marker, NavigationControl } from "react-map-gl/maplibre";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { BASE } from "../telemetry/movement";
-import type { Boat } from "../telemetry/types";
 import { BoatMarker } from "./BoatMarker";
+import { useVisibleBoats } from "../hooks/useVisibleBoats";
+import { useFleetUi } from "../state/contexts";
 
 type MapStatus = "loading" | "ready" | "error";
 
-interface FleetMapProps {
-  boats: Boat[];
-  selectedBoatId: string | null;
-  onSelectBoat: (id: string) => void;
-}
-
-export function FleetMap({
-  boats,
-  selectedBoatId,
-  onSelectBoat,
-}: FleetMapProps) {
+export function FleetMap() {
+  const boats = useVisibleBoats();
+  const { state, dispatch } = useFleetUi();
   const [styleUrl, setStyleUrl] = useState(MAP_STYLE_URL);
   const [hasStyle, setHasStyle] = useState(false);
   const [status, setStatus] = useState<MapStatus>("loading");
@@ -53,8 +46,9 @@ export function FleetMap({
           <BoatMarker
             key={boat.id}
             boat={boat}
-            isSelected={boat.id === selectedBoatId}
-            onSelect={onSelectBoat}
+            isSelected={boat.id === state.selectedBoatId}
+            isHovered={boat.id === state.hoveredBoatId}
+            onSelect={(id) => dispatch({ type: "select", id })}
           />
         ))}
       </Map>

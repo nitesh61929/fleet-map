@@ -100,3 +100,162 @@ main {
   font-size: 11px;
   font-weight: 700;
 }
+
+.boat-marker.hovered,
+.boat-marker:hover {
+  width: 40px;
+  height: 40px;
+  border-color: currentColor;
+  background: #fde047;
+  box-shadow: 0 0 0 6px #fde04788;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.card {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.card dt {
+  font-size: 12px;
+}
+.card dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.filters input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0;
+}
+
+.chip {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--text);
+  color: #fff;
+}
+
+.fleet-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fleet-row {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fleet-row[aria-pressed="true"] {
+  border: 2px solid var(--text);
+}
+
+.row-top,
+.row-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.status-badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 12px;
+}
+
+.status-badge.patrolling {
+  background: var(--patrolling);
+}
+.status-badge.returning {
+  background: var(--returning);
+}
+.status-badge.idle {
+  background: var(--idle);
+}
+.status-badge.low-battery {
+  background: var(--low-battery);
+}
+
+.battery {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--patrolling);
+}
+
+.fill.low {
+  background: var(--low-battery);
+}
+
+.detail {
+  margin: 12px 0;
+  padding: 12px;
+  border: 2px solid var(--text);
+  border-radius: 8px;
+}
+
+.detail h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.detail dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+}
+
+.detail dd {
+  margin: 0;
+}
+.arrow {
+  display: inline-block;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--returning);
+  outline-offset: 2px;
+}
